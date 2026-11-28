@@ -125,6 +125,32 @@ _KEY_EVENTS: dict[str, dict[str, Any]] = {
 # ------------------------------------------------------------------ #
 
 
+# A person cannot use a disabled control, so TERX must not either. Scripted
+# calls would otherwise get through: setting a disabled <select>'s value, or
+# click() on a custom control that only declares aria-disabled, still works.
+_DISABLED_STATE = """function() {
+  const disabled = this.matches(':disabled') || this.getAttribute('aria-disabled') === 'true';
+  return disabled ? 'disabled' : 'enabled';
+}"""
+
+
+async def refuse_if_disabled(bridge: CDPBridge, backend_node_id: int) -> None:
+    """Raise ``ReplayRefused`` when the target is disabled or aria-disabled.
+
+    Uses only ``send_internal``, so the check is never recorded.
+    """
+    resolved = await bridge.send_internal("DOM.resolveNode", {"backendNodeId": backend_node_id})
+    object_id = resolved.get("object", {}).get("objectId")
+    if not isinstance(object_id, str) or not object_id:
+        return  # The action itself reports a target that cannot be resolved.
+    result = await bridge.send_internal(
+        "Runtime.callFunctionOn",
+        {"objectId": object_id, "functionDeclaration": _DISABLED_STATE, "returnByValue": True},
+    )
+    if result.get("result", {}).get("value") == "disabled":
+        raise ReplayRefused("target is disabled")
+
+
 async def _object_id(bridge: CDPBridge, backend_node_id: int, *, record: bool = False) -> str:
     send = bridge.send if record else bridge.send_internal
     resolved = await send("DOM.resolveNode", {"backendNodeId": backend_node_id})
@@ -141,6 +167,7 @@ async def click_element(bridge: CDPBridge, backend_node_id: int, *, record: bool
     ``send``, so a cold-path recorder can map the object back to a unique
     labelled element and record a replayable ``TERX.click``.
     """
+    await refuse_if_disabled(bridge, backend_node_id)
     object_id = await _object_id(bridge, backend_node_id, record=record)
     send = bridge.send if record else bridge.send_internal
     await send(
@@ -160,6 +187,7 @@ async def replace_field_text(
     by text entry; an empty value then deletes via a key event, which the
     recorder correctly treats as non-replayable.
     """
+    await refuse_if_disabled(bridge, backend_node_id)
     send = bridge.send if record else bridge.send_internal
     await send("DOM.focus", {"backendNodeId": backend_node_id})
     resolved = await bridge.send_internal("DOM.resolveNode", {"backendNodeId": backend_node_id})
@@ -194,6 +222,7 @@ async def set_checked_element(bridge: CDPBridge, backend_node_id: int, checked: 
     It clicks only when the current state differs, so replaying "turn updates
     on" never turns them off because they were already on.
     """
+    await refuse_if_disabled(bridge, backend_node_id)
     object_id = await _object_id(bridge, backend_node_id)
     result = await bridge.send_internal(
         "Runtime.callFunctionOn",
@@ -211,6 +240,7 @@ async def set_checked_element(bridge: CDPBridge, backend_node_id: int, checked: 
 
 async def select_option_element(bridge: CDPBridge, backend_node_id: int, option: str) -> None:
     """Choose the single ``<select>`` option whose visible label is ``option``."""
+    await refuse_if_disabled(bridge, backend_node_id)
     object_id = await _object_id(bridge, backend_node_id)
     result = await bridge.send_internal(
         "Runtime.callFunctionOn",
@@ -231,6 +261,7 @@ async def press_key_element(bridge: CDPBridge, backend_node_id: int, key: str) -
     event = _KEY_EVENTS.get(key)
     if event is None:
         raise ReplayRefused(f"key {key!r} is not replayable")
+    await refuse_if_disabled(bridge, backend_node_id)
     await bridge.send_internal("DOM.focus", {"backendNodeId": backend_node_id})
     down_type = "keyDown" if "text" in event else "rawKeyDown"
     await bridge.send_internal("Input.dispatchKeyEvent", {"type": down_type, **event})

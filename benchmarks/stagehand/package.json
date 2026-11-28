@@ -1,0 +1,9 @@
+{
+  "name": "terx-benchmark-stagehand",
+  "private": true,
+  "description": "Pins the Stagehand release used by the TERX perturbation benchmark. Not part of the TERX package.",
+  "type": "module",
+  "dependencies": {
+    "@browserbasehq/stagehand": "3.7.4"
+  }
+}

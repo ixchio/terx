@@ -138,3 +138,12 @@ refusal. These are local fixture results on pages written to exercise known
 failure modes. They are not a measure of compatibility with arbitrary
 production sites, and a 100% replay rate here means only that every known
 failure mode in the suite is handled.
+
+## Page-change benchmark
+
+`terx eval-perturb` measures wrong actions after a page changes, for TERX, the
+real Stagehand 3.7.4 local action cache, and five locator strategies, across
+147 scenarios. On 2026-11-28 TERX made 0 silent wrong actions in 133 runs and
+Stagehand's cache made 56 in 147. The method, every result, what the benchmark
+found in TERX, and its limits are in
+[perturbation-benchmark.md](perturbation-benchmark.md).

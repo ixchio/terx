@@ -43,6 +43,30 @@ API key and no account, and nothing leaves your computer.
 Every "✓" in the demo is checked against the real page or TERX's real files
 while it runs.
 
+## Measured: what happens after the page changes
+
+A cached replay is dangerous when the page has changed and the stored locator
+now points at something else. The [page-change benchmark](https://github.com/ixchio/terx/blob/main/docs/perturbation-benchmark.md)
+records eight workflows, changes each page in 17 ways, replays, and checks
+what really happened on the page.
+
+| Tool | Runs | Silent wrong actions | Correct replays when the target was still identifiable |
+| --- | ---: | ---: | ---: |
+| TERX | 133 | **0** | 90% |
+| Stagehand 3.7.4 local action cache | 147 | **56** | 50% |
+| Role + name, strict (Playwright's locator rule) | 147 | **0** | 82% |
+
+Stagehand's wrong actions were cache hits reported as successes. In one, two
+form fields swapped places and the password was typed into the Email field.
+
+Read the limits before quoting this. The pages are fixtures written for this
+project. Stagehand ran with a stand-in for its model, and replays that needed
+the model were counted as handoffs, not run. Stagehand v4's hosted cache could
+not be tested. A strict role-and-name locator was as safe as TERX here; what
+TERX adds is following a reworded label and the replay contract below. The
+benchmark also found a bug in TERX 1.0.0, now fixed. All of this is in the
+[write-up](https://github.com/ixchio/terx/blob/main/docs/perturbation-benchmark.md).
+
 ## Use it with your agent
 
 **From an MCP client (Cursor, Claude Desktop, Windsurf, Codex).** TERX ships
@@ -362,6 +386,7 @@ ruff check .
 mypy
 terx eval-local
 terx eval-hard --gate
+terx eval-perturb --tools terx --gate
 ```
 
 `terx eval-local` launches a temporary local page and headless Chrome to verify
@@ -372,7 +397,10 @@ variables, and five pages that must be refused) and checks the real page
 outcome. It reports the **replay rate**, the **false refusal rate**, and
 **unsafe outcomes**; `--gate`, which CI runs, fails on any unsafe outcome or
 false refusal. See [benchmarks](https://github.com/ixchio/terx/blob/main/docs/benchmarks.md) for current numbers.
-Neither suite establishes compatibility with arbitrary production websites.
+`terx eval-perturb` is the [page-change benchmark](https://github.com/ixchio/terx/blob/main/docs/perturbation-benchmark.md);
+with `--gate` it fails if TERX makes any wrong action or false success.
+None of these suites establishes compatibility with arbitrary production
+websites.
 
 ## Development
 

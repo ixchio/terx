@@ -66,6 +66,24 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     eval_hard.set_defaults(func=_cmd_eval_hard)
 
+    eval_perturb = sub.add_parser(
+        "eval-perturb",
+        help="Run the page-change benchmark: count wrong actions after the page changes",
+    )
+    eval_perturb.add_argument(
+        "--stagehand", help="Directory where @browserbasehq/stagehand is installed"
+    )
+    eval_perturb.add_argument("--tools", nargs="*", help="Run only these tool names")
+    eval_perturb.add_argument("--templates", nargs="*", help="Run only these page templates")
+    eval_perturb.add_argument("--json", help="Write the full report to this file")
+    eval_perturb.add_argument("--markdown", action="store_true", help="Print tables")
+    eval_perturb.add_argument(
+        "--gate",
+        action="store_true",
+        help="Exit non-zero if TERX has any silent wrong action or false success",
+    )
+    eval_perturb.set_defaults(func=_cmd_eval_perturb)
+
     mcp_config = sub.add_parser(
         "mcp-config", help="Print a copy-paste MCP configuration; never writes client files"
     )
@@ -142,6 +160,23 @@ def _cmd_eval_hard(args: argparse.Namespace) -> int:
     if args.gate:
         argv.append("--gate")
     return hard_main(argv)
+
+
+def _cmd_eval_perturb(args: argparse.Namespace) -> int:
+    from terx.evals.perturb_suite import main as perturb_main
+
+    argv: list[str] = []
+    for flag, value in (("--stagehand", args.stagehand), ("--json", args.json)):
+        if value:
+            argv += [flag, value]
+    for flag, values in (("--tools", args.tools), ("--templates", args.templates)):
+        if values:
+            argv += [flag, *values]
+    if args.markdown:
+        argv.append("--markdown")
+    if args.gate:
+        argv.append("--gate")
+    return perturb_main(argv)
 
 
 def _cmd_mcp_config(args: argparse.Namespace) -> int:

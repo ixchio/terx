@@ -56,3 +56,7 @@ jobs:
     - name: Run hard replay eval (fails on any unsafe outcome or false refusal)
       run: |
         python -m terx.evals.hard_suite --gate
+
+    - name: Run page-change benchmark for TERX (fails on any wrong action or false success)
+      run: |
+        python -m terx.evals.perturb_suite --tools terx --gate

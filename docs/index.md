@@ -11,6 +11,7 @@ semantic targets, and outcome proof match the current run.
 | [Quick start](quickstart.md) | Python and MCP replay contracts |
 | [Integrations](integrations.md) | Lightweight MCP, saved tools, and Python workflow adapter |
 | [Developer guide](development.md) | Semantic IR, policy boundary, and tests |
+| [Page-change benchmark](perturbation-benchmark.md) | Wrong actions after a page changes: TERX, Stagehand, and locator strategies |
 | [Threat model](threat-model.md) | Assets, trust boundaries, threats, and residual risks |
 | [Versioning](versioning.md) | Semantic versioning, public API, and deprecation policy |
 | [1.0.0 release](release-v1.0.0.md) | Stable API, six replay actions, hard eval, strict typing |

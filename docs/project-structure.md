@@ -20,9 +20,10 @@ terx/
     cache.py         Compatibility re-exports for `terx.cache.cache` (1.x)
   server/          MCP server and browser tools
   integrations/    Optional adapters; workflow.py is dependency-free
-  evals/           Deterministic local eval suites
+  evals/           Deterministic local eval suites and the page-change benchmark
   tools.py         Saved tool manifests and live result extraction
 
+benchmarks/        Stagehand adapter and saved results for the page-change benchmark
 examples/          Small integration examples
 docs/              Public documentation and site assets
 tests/             Unit and integration tests

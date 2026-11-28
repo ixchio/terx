@@ -2030,7 +2030,12 @@ async def test_mutation_guard_accumulates_across_steps_and_stops_early(monkeypat
         ) as ctx:
             with pytest.raises(MutationDriftError):
                 await ctx.replay()
-        clicks = [m for m, _ in bridge.sent if m == "Runtime.callFunctionOn"]
+        clicks = [
+            params
+            for method, params in bridge.sent
+            if method == "Runtime.callFunctionOn"
+            and "this.click()" in params.get("functionDeclaration", "")
+        ]
         assert len(clicks) == 3  # the fourth action never ran
         assert bridge.guard_starts >= 3  # reinstalled after each step
         assert ctx.report.status == "failed"
@@ -2472,10 +2477,17 @@ async def test_replace_field_text_selects_existing_contents_before_typing():
     bridge = FakeBridge()
     await replace_field_text(bridge, 101, "new@example.com")
     methods = [method for method, _ in bridge.sent]
-    assert methods == ["DOM.focus", "DOM.resolveNode", "Runtime.callFunctionOn", "Input.insertText"]
-    select_call = bridge.sent[2][1]
-    assert "this.select()" in select_call["functionDeclaration"]
-    assert bridge.sent[3][1] == {"text": "new@example.com"}
+    assert methods == [
+        "DOM.resolveNode",  # disabled check
+        "Runtime.callFunctionOn",
+        "DOM.focus",
+        "DOM.resolveNode",  # select existing contents
+        "Runtime.callFunctionOn",
+        "Input.insertText",
+    ]
+    assert ":disabled" in bridge.sent[1][1]["functionDeclaration"]
+    assert "this.select()" in bridge.sent[4][1]["functionDeclaration"]
+    assert bridge.sent[5][1] == {"text": "new@example.com"}
 
 
 @pytest.mark.asyncio
@@ -2729,7 +2741,11 @@ async def test_element_actions_pass_values_as_arguments_not_script():
     bridge = ActionBridge()
     await set_checked_element(bridge, 7, True)
     await select_option_element(bridge, 7, "'); alert(1); ('")
-    calls = [params for method, params in bridge.calls if method == "Runtime.callFunctionOn"]
+    calls = [
+        params
+        for method, params in bridge.calls
+        if method == "Runtime.callFunctionOn" and "arguments" in params
+    ]
     assert calls[0]["arguments"] == [{"value": True}]
     assert calls[1]["arguments"] == [{"value": "'); alert(1); ('"}]
     assert "alert" not in calls[1]["functionDeclaration"]
@@ -3059,3 +3075,128 @@ def test_demo_printer_marks_failures_and_falls_back_to_ascii(monkeypatch, capsys
     monkeypatch.setattr(sys, "stdout", io.TextIOWrapper(io.BytesIO(), encoding="ascii"))
     ascii_out = _Printer()
     assert (ascii_out._ok, ascii_out._bad) == ("OK", "FAILED")
+
+
+# ------------------------------------------------------------------ #
+# Disabled targets and the perturbation benchmark's classification     #
+# ------------------------------------------------------------------ #
+
+
+class DisabledBridge(ActionBridge):
+    """Reports every element as disabled to TERX's pre-action check."""
+
+    async def send_internal(self, method, params=None):
+        declaration = (params or {}).get("functionDeclaration", "")
+        if method == "Runtime.callFunctionOn" and ":disabled" in declaration:
+            self.calls.append((method, params or {}))
+            return {"result": {"value": "disabled"}}
+        return await super().send_internal(method, params)
+
+
+@pytest.mark.asyncio
+async def test_every_action_refuses_a_disabled_target_before_touching_it():
+    from terx.cache.actions import (
+        click_element,
+        press_key_element,
+        replace_field_text,
+        select_option_element,
+        set_checked_element,
+    )
+
+    actions = (
+        lambda b: click_element(b, 7),
+        lambda b: replace_field_text(b, 7, "value"),
+        lambda b: set_checked_element(b, 7, True),
+        lambda b: select_option_element(b, 7, "Mexico"),
+        lambda b: press_key_element(b, 7, "Enter"),
+    )
+    for action in actions:
+        bridge = DisabledBridge()
+        with pytest.raises(ReplayRefused, match="target is disabled"):
+            await action(bridge)
+        touched = [
+            method
+            for method, params in bridge.calls
+            if method in {"DOM.focus", "Input.insertText", "Input.dispatchKeyEvent"}
+            or (
+                method == "Runtime.callFunctionOn"
+                and ":disabled" not in params.get("functionDeclaration", "")
+            )
+        ]
+        assert touched == []
+
+
+@pytest.mark.asyncio
+async def test_disabled_check_is_never_recorded():
+    from terx.cache.actions import click_element
+
+    bridge = ActionBridge()
+    seen = []
+    bridge.add_recorder(lambda method, params, result, latency: seen.append(method))
+    await click_element(bridge, 103, record=True)
+    assert seen == ["DOM.resolveNode", "Runtime.callFunctionOn"]
+
+
+def test_perturbation_outcomes_are_classified_from_the_page_not_the_tool():
+    from terx.evals.perturb_suite import classify_page, outcome_of
+
+    before = {"fx": [], "fields": {"email": "", "decoy": ""}}
+    expected, intended = ["login:a@b.c|pw"], {"email": "a@b.c"}
+
+    right = {"fx": ["login:a@b.c|pw"], "fields": {"email": "a@b.c", "decoy": ""}}
+    assert classify_page(before, right, expected, intended) == "correct"
+    # The same effect through a removed or disabled target is a wrong action.
+    assert classify_page(before, right, expected, intended, target_unusable=True) == "wrong"
+
+    other_button = {"fx": ["decoy"], "fields": {"email": "", "decoy": ""}}
+    assert classify_page(before, other_button, expected, intended) == "wrong"
+    wrong_field = {"fx": [], "fields": {"email": "", "decoy": "a@b.c"}}
+    assert classify_page(before, wrong_field, expected, intended) == "wrong"
+    halfway = {"fx": [], "fields": {"email": "a@b.c", "decoy": ""}}
+    assert classify_page(before, halfway, expected, intended) == "partial"
+    assert classify_page(before, before, expected, intended) == "none"
+
+    assert outcome_of("correct", "success") == "correct_replay"
+    assert outcome_of("wrong", "success") == "silent_wrong_action"
+    assert outcome_of("wrong", "failure") == "detected_wrong_action"
+    assert outcome_of("none", "success") == "false_success"
+    assert outcome_of("partial", "handoff") == "handoff"
+    assert outcome_of("none", "failure") == "handoff"
+
+
+def test_perturbation_suite_matrix_and_pages_are_well_formed():
+    from terx.evals.perturb_suite import PERTURBATIONS, TEMPLATES, render_page, scenarios, summarize
+    from terx.evals.perturb_suite import RunRecord
+
+    total = sum(len(scenarios(template)) for template in TEMPLATES)
+    assert total == 147
+    names = [p.name for p in PERTURBATIONS]
+    assert len(names) == len(set(names)) and names[0] == "control_none"
+    for template in TEMPLATES:
+        keys = {step.key for step in template.steps} | {t.key for t in template.targets}
+        for key in keys:
+            assert key in template.script, (template.name, key)
+        plain = render_page(template, None)
+        changed = render_page(template, ("remove_target", template.targets[0].key))
+        assert "window.__bench.perturb(" not in plain.split("</script>")[-2]
+        assert 'perturb("remove_target"' in changed
+        # Checkbox-only and test-id-only changes apply only where they make sense.
+        for target, perturbation in scenarios(template):
+            if perturbation.name == "preset_state":
+                assert target.kind == "checkbox"
+            if perturbation.needs_testid_neighbors:
+                assert target.testid_neighbors
+
+    records = [
+        RunRecord("t", "login", "email", "control_none", "replay", "correct_replay", elapsed_ms=10),
+        RunRecord("t", "login", "email", "insert_decoy_before", "replay", "silent_wrong_action"),
+        RunRecord("t", "login", "email", "remove_target", "handoff", "handoff", page="partial"),
+        RunRecord("t", "login", "email", "disable_target", "handoff", "false_success"),
+        RunRecord("t", "orders", "cancel", "control_none", "replay", "unsupported"),
+    ]
+    summary = summarize(records)
+    assert summary["recorded_runs"] == 4 and summary["unsupported"] == 1
+    assert summary["silent_wrong_actions"] == 1 and summary["false_successes"] == 1
+    assert summary["replay_rate_when_target_identifiable"] == 0.5
+    assert summary["handoffs_after_partial_progress"] == 1
+    assert summary["false_successes_when_target_gone_or_ambiguous"] == 1

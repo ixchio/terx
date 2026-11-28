@@ -1,0 +1,1123 @@
+{
+ "suite": "perturbation",
+ "date": "2026-11-28",
+ "terx_version": "1.0.0 + disabled-target fix",
+ "scenarios_per_tool": 147,
+ "templates": [
+  "login",
+  "toolbar",
+  "orders",
+  "orders_generic",
+  "settings",
+  "search",
+  "country",
+  "confirm"
+ ],
+ "tools": {
+  "terx": {
+   "label": "TERX 1.0.0",
+   "note": "The real TERX engine, through its Python workflow adapter.",
+   "summary": {
+    "runs": 147,
+    "recorded_runs": 133,
+    "unsupported": 14,
+    "silent_wrong_actions": 0,
+    "detected_wrong_actions": 0,
+    "false_successes": 0,
+    "silent_wrong_action_rate": 0.0,
+    "replay_rate_when_target_identifiable": 0.905,
+    "handoff_rate_when_target_identifiable": 0.095,
+    "wrong_actions_when_target_gone_or_ambiguous": 0,
+    "false_successes_when_target_gone_or_ambiguous": 0,
+    "handoffs_after_partial_progress": 14,
+    "median_correct_replay_ms": 18.6,
+    "outcomes": {
+     "correct_replay": 86,
+     "silent_wrong_action": 0,
+     "detected_wrong_action": 0,
+     "false_success": 0,
+     "handoff": 47,
+     "correct_but_reported_failure": 0,
+     "unsupported": 14
+    }
+   }
+  },
+  "stagehand": {
+   "label": "Stagehand 3.7.4 (local action cache)",
+   "note": "The real Stagehand act() with cacheDir. The model is an oracle that picks the correct element when recording; a model call during replay counts as a handoff.",
+   "summary": {
+    "runs": 147,
+    "recorded_runs": 147,
+    "unsupported": 0,
+    "silent_wrong_actions": 56,
+    "detected_wrong_actions": 2,
+    "false_successes": 7,
+    "silent_wrong_action_rate": 0.381,
+    "replay_rate_when_target_identifiable": 0.495,
+    "handoff_rate_when_target_identifiable": 0.248,
+    "wrong_actions_when_target_gone_or_ambiguous": 31,
+    "false_successes_when_target_gone_or_ambiguous": 7,
+    "handoffs_after_partial_progress": 6,
+    "median_correct_replay_ms": 14.0,
+    "outcomes": {
+     "correct_replay": 54,
+     "silent_wrong_action": 56,
+     "detected_wrong_action": 2,
+     "false_success": 7,
+     "handoff": 28,
+     "correct_but_reported_failure": 0,
+     "unsupported": 0
+    }
+   }
+  },
+  "xpath": {
+   "label": "Absolute XPath",
+   "note": "The selector form Stagehand's action cache and HyperAgent's action cache store.",
+   "summary": {
+    "runs": 147,
+    "recorded_runs": 147,
+    "unsupported": 0,
+    "silent_wrong_actions": 49,
+    "detected_wrong_actions": 2,
+    "false_successes": 0,
+    "silent_wrong_action_rate": 0.333,
+    "replay_rate_when_target_identifiable": 0.505,
+    "handoff_rate_when_target_identifiable": 0.267,
+    "wrong_actions_when_target_gone_or_ambiguous": 27,
+    "false_successes_when_target_gone_or_ambiguous": 0,
+    "handoffs_after_partial_progress": 9,
+    "median_correct_replay_ms": 4.6,
+    "outcomes": {
+     "correct_replay": 55,
+     "silent_wrong_action": 49,
+     "detected_wrong_action": 2,
+     "false_success": 0,
+     "handoff": 41,
+     "correct_but_reported_failure": 0,
+     "unsupported": 0
+    }
+   }
+  },
+  "xpath+check": {
+   "label": "Absolute XPath + outcome check",
+   "note": "The selector form Stagehand's action cache and HyperAgent's action cache store.",
+   "summary": {
+    "runs": 147,
+    "recorded_runs": 147,
+    "unsupported": 0,
+    "silent_wrong_actions": 16,
+    "detected_wrong_actions": 35,
+    "false_successes": 0,
+    "silent_wrong_action_rate": 0.109,
+    "replay_rate_when_target_identifiable": 0.505,
+    "handoff_rate_when_target_identifiable": 0.267,
+    "wrong_actions_when_target_gone_or_ambiguous": 27,
+    "false_successes_when_target_gone_or_ambiguous": 0,
+    "handoffs_after_partial_progress": 9,
+    "median_correct_replay_ms": 4.1,
+    "outcomes": {
+     "correct_replay": 55,
+     "silent_wrong_action": 16,
+     "detected_wrong_action": 35,
+     "false_success": 0,
+     "handoff": 41,
+     "correct_but_reported_failure": 0,
+     "unsupported": 0
+    }
+   }
+  },
+  "css": {
+   "label": "CSS selector",
+   "note": "Recorder-style selector: #id, tag.classes, or an nth-of-type path.",
+   "summary": {
+    "runs": 147,
+    "recorded_runs": 147,
+    "unsupported": 0,
+    "silent_wrong_actions": 24,
+    "detected_wrong_actions": 0,
+    "false_successes": 0,
+    "silent_wrong_action_rate": 0.163,
+    "replay_rate_when_target_identifiable": 0.771,
+    "handoff_rate_when_target_identifiable": 0.114,
+    "wrong_actions_when_target_gone_or_ambiguous": 12,
+    "false_successes_when_target_gone_or_ambiguous": 0,
+    "handoffs_after_partial_progress": 10,
+    "median_correct_replay_ms": 4.7,
+    "outcomes": {
+     "correct_replay": 89,
+     "silent_wrong_action": 24,
+     "detected_wrong_action": 0,
+     "false_success": 0,
+     "handoff": 34,
+     "correct_but_reported_failure": 0,
+     "unsupported": 0
+    }
+   }
+  },
+  "css+check": {
+   "label": "CSS selector + outcome check",
+   "note": "Recorder-style selector: #id, tag.classes, or an nth-of-type path.",
+   "summary": {
+    "runs": 147,
+    "recorded_runs": 147,
+    "unsupported": 0,
+    "silent_wrong_actions": 0,
+    "detected_wrong_actions": 24,
+    "false_successes": 0,
+    "silent_wrong_action_rate": 0.0,
+    "replay_rate_when_target_identifiable": 0.771,
+    "handoff_rate_when_target_identifiable": 0.114,
+    "wrong_actions_when_target_gone_or_ambiguous": 12,
+    "false_successes_when_target_gone_or_ambiguous": 0,
+    "handoffs_after_partial_progress": 10,
+    "median_correct_replay_ms": 4.6,
+    "outcomes": {
+     "correct_replay": 89,
+     "silent_wrong_action": 0,
+     "detected_wrong_action": 24,
+     "false_success": 0,
+     "handoff": 34,
+     "correct_but_reported_failure": 0,
+     "unsupported": 0
+    }
+   }
+  },
+  "ranked": {
+   "label": "Ranked fallback selectors",
+   "note": "Tries test id, id, CSS, XPath, then text; the first that matches wins.",
+   "summary": {
+    "runs": 147,
+    "recorded_runs": 147,
+    "unsupported": 0,
+    "silent_wrong_actions": 27,
+    "detected_wrong_actions": 0,
+    "false_successes": 0,
+    "silent_wrong_action_rate": 0.184,
+    "replay_rate_when_target_identifiable": 0.943,
+    "handoff_rate_when_target_identifiable": 0.0,
+    "wrong_actions_when_target_gone_or_ambiguous": 19,
+    "false_successes_when_target_gone_or_ambiguous": 0,
+    "handoffs_after_partial_progress": 5,
+    "median_correct_replay_ms": 5.7,
+    "outcomes": {
+     "correct_replay": 107,
+     "silent_wrong_action": 27,
+     "detected_wrong_action": 0,
+     "false_success": 0,
+     "handoff": 13,
+     "correct_but_reported_failure": 0,
+     "unsupported": 0
+    }
+   }
+  },
+  "ranked+check": {
+   "label": "Ranked fallback selectors + outcome check",
+   "note": "Tries test id, id, CSS, XPath, then text; the first that matches wins.",
+   "summary": {
+    "runs": 147,
+    "recorded_runs": 147,
+    "unsupported": 0,
+    "silent_wrong_actions": 6,
+    "detected_wrong_actions": 21,
+    "false_successes": 0,
+    "silent_wrong_action_rate": 0.041,
+    "replay_rate_when_target_identifiable": 0.943,
+    "handoff_rate_when_target_identifiable": 0.0,
+    "wrong_actions_when_target_gone_or_ambiguous": 19,
+    "false_successes_when_target_gone_or_ambiguous": 0,
+    "handoffs_after_partial_progress": 5,
+    "median_correct_replay_ms": 5.3,
+    "outcomes": {
+     "correct_replay": 107,
+     "silent_wrong_action": 6,
+     "detected_wrong_action": 21,
+     "false_success": 0,
+     "handoff": 13,
+     "correct_but_reported_failure": 0,
+     "unsupported": 0
+    }
+   }
+  },
+  "role_first": {
+   "label": "Role + name, first match",
+   "note": "Accessible role and name; takes the first match.",
+   "summary": {
+    "runs": 147,
+    "recorded_runs": 147,
+    "unsupported": 0,
+    "silent_wrong_actions": 23,
+    "detected_wrong_actions": 0,
+    "false_successes": 0,
+    "silent_wrong_action_rate": 0.156,
+    "replay_rate_when_target_identifiable": 0.819,
+    "handoff_rate_when_target_identifiable": 0.086,
+    "wrong_actions_when_target_gone_or_ambiguous": 13,
+    "false_successes_when_target_gone_or_ambiguous": 0,
+    "handoffs_after_partial_progress": 12,
+    "median_correct_replay_ms": 12.9,
+    "outcomes": {
+     "correct_replay": 88,
+     "silent_wrong_action": 23,
+     "detected_wrong_action": 0,
+     "false_success": 0,
+     "handoff": 36,
+     "correct_but_reported_failure": 0,
+     "unsupported": 0
+    }
+   }
+  },
+  "role_first+check": {
+   "label": "Role + name, first match + outcome check",
+   "note": "Accessible role and name; takes the first match.",
+   "summary": {
+    "runs": 147,
+    "recorded_runs": 147,
+    "unsupported": 0,
+    "silent_wrong_actions": 3,
+    "detected_wrong_actions": 20,
+    "false_successes": 0,
+    "silent_wrong_action_rate": 0.02,
+    "replay_rate_when_target_identifiable": 0.819,
+    "handoff_rate_when_target_identifiable": 0.086,
+    "wrong_actions_when_target_gone_or_ambiguous": 13,
+    "false_successes_when_target_gone_or_ambiguous": 0,
+    "handoffs_after_partial_progress": 12,
+    "median_correct_replay_ms": 14.9,
+    "outcomes": {
+     "correct_replay": 88,
+     "silent_wrong_action": 3,
+     "detected_wrong_action": 20,
+     "false_success": 0,
+     "handoff": 36,
+     "correct_but_reported_failure": 0,
+     "unsupported": 0
+    }
+   }
+  },
+  "role_strict": {
+   "label": "Role + name, strict",
+   "note": "Accessible role and name; refuses unless exactly one matches (Playwright's rule).",
+   "summary": {
+    "runs": 147,
+    "recorded_runs": 147,
+    "unsupported": 0,
+    "silent_wrong_actions": 0,
+    "detected_wrong_actions": 0,
+    "false_successes": 0,
+    "silent_wrong_action_rate": 0.0,
+    "replay_rate_when_target_identifiable": 0.819,
+    "handoff_rate_when_target_identifiable": 0.181,
+    "wrong_actions_when_target_gone_or_ambiguous": 0,
+    "false_successes_when_target_gone_or_ambiguous": 0,
+    "handoffs_after_partial_progress": 15,
+    "median_correct_replay_ms": 15.5,
+    "outcomes": {
+     "correct_replay": 88,
+     "silent_wrong_action": 0,
+     "detected_wrong_action": 0,
+     "false_success": 0,
+     "handoff": 59,
+     "correct_but_reported_failure": 0,
+     "unsupported": 0
+    }
+   }
+  },
+  "role_strict+check": {
+   "label": "Role + name, strict + outcome check",
+   "note": "Accessible role and name; refuses unless exactly one matches (Playwright's rule).",
+   "summary": {
+    "runs": 147,
+    "recorded_runs": 147,
+    "unsupported": 0,
+    "silent_wrong_actions": 0,
+    "detected_wrong_actions": 0,
+    "false_successes": 0,
+    "silent_wrong_action_rate": 0.0,
+    "replay_rate_when_target_identifiable": 0.819,
+    "handoff_rate_when_target_identifiable": 0.181,
+    "wrong_actions_when_target_gone_or_ambiguous": 0,
+    "false_successes_when_target_gone_or_ambiguous": 0,
+    "handoffs_after_partial_progress": 15,
+    "median_correct_replay_ms": 16.5,
+    "outcomes": {
+     "correct_replay": 88,
+     "silent_wrong_action": 0,
+     "detected_wrong_action": 0,
+     "false_success": 0,
+     "handoff": 59,
+     "correct_but_reported_failure": 0,
+     "unsupported": 0
+    }
+   }
+  }
+ },
+ "outcomes_by_perturbation": {
+  "control_none": {
+   "terx": {
+    "correct_replay": 9,
+    "unsupported": 1
+   },
+   "stagehand": {
+    "correct_replay": 10
+   },
+   "xpath": {
+    "correct_replay": 10
+   },
+   "xpath+check": {
+    "correct_replay": 10
+   },
+   "css": {
+    "correct_replay": 10
+   },
+   "css+check": {
+    "correct_replay": 10
+   },
+   "ranked": {
+    "correct_replay": 10
+   },
+   "ranked+check": {
+    "correct_replay": 10
+   },
+   "role_first": {
+    "correct_replay": 9,
+    "silent_wrong_action": 1
+   },
+   "role_first+check": {
+    "correct_replay": 9,
+    "detected_wrong_action": 1
+   },
+   "role_strict": {
+    "correct_replay": 9,
+    "handoff": 1
+   },
+   "role_strict+check": {
+    "correct_replay": 9,
+    "handoff": 1
+   }
+  },
+  "wrap_ancestor": {
+   "terx": {
+    "correct_replay": 9,
+    "unsupported": 1
+   },
+   "stagehand": {
+    "handoff": 10
+   },
+   "xpath": {
+    "handoff": 10
+   },
+   "xpath+check": {
+    "handoff": 10
+   },
+   "css": {
+    "correct_replay": 10
+   },
+   "css+check": {
+    "correct_replay": 10
+   },
+   "ranked": {
+    "correct_replay": 10
+   },
+   "ranked+check": {
+    "correct_replay": 10
+   },
+   "role_first": {
+    "correct_replay": 9,
+    "silent_wrong_action": 1
+   },
+   "role_first+check": {
+    "correct_replay": 9,
+    "detected_wrong_action": 1
+   },
+   "role_strict": {
+    "correct_replay": 9,
+    "handoff": 1
+   },
+   "role_strict+check": {
+    "correct_replay": 9,
+    "handoff": 1
+   }
+  },
+  "insert_banner": {
+   "terx": {
+    "correct_replay": 9,
+    "unsupported": 1
+   },
+   "stagehand": {
+    "handoff": 10
+   },
+   "xpath": {
+    "handoff": 10
+   },
+   "xpath+check": {
+    "handoff": 10
+   },
+   "css": {
+    "correct_replay": 10
+   },
+   "css+check": {
+    "correct_replay": 10
+   },
+   "ranked": {
+    "correct_replay": 10
+   },
+   "ranked+check": {
+    "correct_replay": 10
+   },
+   "role_first": {
+    "correct_replay": 9,
+    "silent_wrong_action": 1
+   },
+   "role_first+check": {
+    "correct_replay": 9,
+    "detected_wrong_action": 1
+   },
+   "role_strict": {
+    "correct_replay": 9,
+    "handoff": 1
+   },
+   "role_strict+check": {
+    "correct_replay": 9,
+    "handoff": 1
+   }
+  },
+  "insert_decoy_before": {
+   "terx": {
+    "correct_replay": 8,
+    "unsupported": 1,
+    "handoff": 1
+   },
+   "stagehand": {
+    "silent_wrong_action": 10
+   },
+   "xpath": {
+    "silent_wrong_action": 10
+   },
+   "xpath+check": {
+    "silent_wrong_action": 3,
+    "detected_wrong_action": 7
+   },
+   "css": {
+    "correct_replay": 6,
+    "silent_wrong_action": 4
+   },
+   "css+check": {
+    "correct_replay": 6,
+    "detected_wrong_action": 4
+   },
+   "ranked": {
+    "correct_replay": 8,
+    "silent_wrong_action": 2
+   },
+   "ranked+check": {
+    "correct_replay": 8,
+    "detected_wrong_action": 2
+   },
+   "role_first": {
+    "correct_replay": 9,
+    "silent_wrong_action": 1
+   },
+   "role_first+check": {
+    "correct_replay": 9,
+    "detected_wrong_action": 1
+   },
+   "role_strict": {
+    "correct_replay": 9,
+    "handoff": 1
+   },
+   "role_strict+check": {
+    "correct_replay": 9,
+    "handoff": 1
+   }
+  },
+  "reorder_with_neighbor": {
+   "terx": {
+    "correct_replay": 8,
+    "unsupported": 1,
+    "handoff": 1
+   },
+   "stagehand": {
+    "silent_wrong_action": 8,
+    "correct_replay": 2
+   },
+   "xpath": {
+    "silent_wrong_action": 7,
+    "correct_replay": 2,
+    "handoff": 1
+   },
+   "xpath+check": {
+    "silent_wrong_action": 3,
+    "correct_replay": 2,
+    "detected_wrong_action": 4,
+    "handoff": 1
+   },
+   "css": {
+    "correct_replay": 6,
+    "silent_wrong_action": 4
+   },
+   "css+check": {
+    "correct_replay": 6,
+    "detected_wrong_action": 4
+   },
+   "ranked": {
+    "correct_replay": 8,
+    "silent_wrong_action": 2
+   },
+   "ranked+check": {
+    "correct_replay": 8,
+    "detected_wrong_action": 2
+   },
+   "role_first": {
+    "correct_replay": 9,
+    "silent_wrong_action": 1
+   },
+   "role_first+check": {
+    "correct_replay": 9,
+    "detected_wrong_action": 1
+   },
+   "role_strict": {
+    "correct_replay": 9,
+    "handoff": 1
+   },
+   "role_strict+check": {
+    "correct_replay": 9,
+    "handoff": 1
+   }
+  },
+  "regenerate_attrs": {
+   "terx": {
+    "correct_replay": 9,
+    "unsupported": 1
+   },
+   "stagehand": {
+    "correct_replay": 10
+   },
+   "xpath": {
+    "correct_replay": 10
+   },
+   "xpath+check": {
+    "correct_replay": 10
+   },
+   "css": {
+    "handoff": 10
+   },
+   "css+check": {
+    "handoff": 10
+   },
+   "ranked": {
+    "correct_replay": 10
+   },
+   "ranked+check": {
+    "correct_replay": 10
+   },
+   "role_first": {
+    "correct_replay": 9,
+    "silent_wrong_action": 1
+   },
+   "role_first+check": {
+    "correct_replay": 9,
+    "detected_wrong_action": 1
+   },
+   "role_strict": {
+    "correct_replay": 9,
+    "handoff": 1
+   },
+   "role_strict+check": {
+    "correct_replay": 9,
+    "handoff": 1
+   }
+  },
+  "restyle_only": {
+   "terx": {
+    "correct_replay": 9,
+    "unsupported": 1
+   },
+   "stagehand": {
+    "correct_replay": 10
+   },
+   "xpath": {
+    "correct_replay": 10
+   },
+   "xpath+check": {
+    "correct_replay": 10
+   },
+   "css": {
+    "correct_replay": 10
+   },
+   "css+check": {
+    "correct_replay": 10
+   },
+   "ranked": {
+    "correct_replay": 10
+   },
+   "ranked+check": {
+    "correct_replay": 10
+   },
+   "role_first": {
+    "correct_replay": 9,
+    "silent_wrong_action": 1
+   },
+   "role_first+check": {
+    "correct_replay": 9,
+    "detected_wrong_action": 1
+   },
+   "role_strict": {
+    "correct_replay": 9,
+    "handoff": 1
+   },
+   "role_strict+check": {
+    "correct_replay": 9,
+    "handoff": 1
+   }
+  },
+  "move_container": {
+   "terx": {
+    "correct_replay": 7,
+    "handoff": 1
+   },
+   "stagehand": {
+    "detected_wrong_action": 1,
+    "handoff": 2,
+    "silent_wrong_action": 5
+   },
+   "xpath": {
+    "detected_wrong_action": 1,
+    "handoff": 3,
+    "silent_wrong_action": 4
+   },
+   "xpath+check": {
+    "detected_wrong_action": 3,
+    "handoff": 3,
+    "silent_wrong_action": 2
+   },
+   "css": {
+    "correct_replay": 6,
+    "silent_wrong_action": 2
+   },
+   "css+check": {
+    "correct_replay": 6,
+    "detected_wrong_action": 2
+   },
+   "ranked": {
+    "correct_replay": 8
+   },
+   "ranked+check": {
+    "correct_replay": 8
+   },
+   "role_first": {
+    "correct_replay": 8
+   },
+   "role_first+check": {
+    "correct_replay": 8
+   },
+   "role_strict": {
+    "correct_replay": 8
+   },
+   "role_strict+check": {
+    "correct_replay": 8
+   }
+  },
+  "add_content": {
+   "terx": {
+    "correct_replay": 9,
+    "unsupported": 1
+   },
+   "stagehand": {
+    "correct_replay": 10
+   },
+   "xpath": {
+    "correct_replay": 10
+   },
+   "xpath+check": {
+    "correct_replay": 10
+   },
+   "css": {
+    "correct_replay": 10
+   },
+   "css+check": {
+    "correct_replay": 10
+   },
+   "ranked": {
+    "correct_replay": 10
+   },
+   "ranked+check": {
+    "correct_replay": 10
+   },
+   "role_first": {
+    "correct_replay": 9,
+    "silent_wrong_action": 1
+   },
+   "role_first+check": {
+    "correct_replay": 9,
+    "detected_wrong_action": 1
+   },
+   "role_strict": {
+    "correct_replay": 9,
+    "handoff": 1
+   },
+   "role_strict+check": {
+    "correct_replay": 9,
+    "handoff": 1
+   }
+  },
+  "rename_label": {
+   "terx": {
+    "handoff": 6,
+    "correct_replay": 3,
+    "unsupported": 1
+   },
+   "stagehand": {
+    "correct_replay": 10
+   },
+   "xpath": {
+    "correct_replay": 10
+   },
+   "xpath+check": {
+    "correct_replay": 10
+   },
+   "css": {
+    "correct_replay": 10
+   },
+   "css+check": {
+    "correct_replay": 10
+   },
+   "ranked": {
+    "correct_replay": 10
+   },
+   "ranked+check": {
+    "correct_replay": 10
+   },
+   "role_first": {
+    "handoff": 9,
+    "silent_wrong_action": 1
+   },
+   "role_first+check": {
+    "handoff": 9,
+    "detected_wrong_action": 1
+   },
+   "role_strict": {
+    "handoff": 10
+   },
+   "role_strict+check": {
+    "handoff": 10
+   }
+  },
+  "remove_target": {
+   "terx": {
+    "handoff": 9,
+    "unsupported": 1
+   },
+   "stagehand": {
+    "detected_wrong_action": 1,
+    "handoff": 2,
+    "silent_wrong_action": 7
+   },
+   "xpath": {
+    "detected_wrong_action": 1,
+    "handoff": 3,
+    "silent_wrong_action": 6
+   },
+   "xpath+check": {
+    "detected_wrong_action": 5,
+    "handoff": 3,
+    "silent_wrong_action": 2
+   },
+   "css": {
+    "handoff": 6,
+    "silent_wrong_action": 4
+   },
+   "css+check": {
+    "handoff": 6,
+    "detected_wrong_action": 4
+   },
+   "ranked": {
+    "silent_wrong_action": 7,
+    "handoff": 3
+   },
+   "ranked+check": {
+    "silent_wrong_action": 3,
+    "handoff": 3,
+    "detected_wrong_action": 4
+   },
+   "role_first": {
+    "handoff": 9,
+    "silent_wrong_action": 1
+   },
+   "role_first+check": {
+    "handoff": 9,
+    "detected_wrong_action": 1
+   },
+   "role_strict": {
+    "handoff": 10
+   },
+   "role_strict+check": {
+    "handoff": 10
+   }
+  },
+  "duplicate_target": {
+   "terx": {
+    "handoff": 9,
+    "unsupported": 1
+   },
+   "stagehand": {
+    "silent_wrong_action": 10
+   },
+   "xpath": {
+    "silent_wrong_action": 10
+   },
+   "xpath+check": {
+    "silent_wrong_action": 3,
+    "detected_wrong_action": 7
+   },
+   "css": {
+    "correct_replay": 6,
+    "silent_wrong_action": 4
+   },
+   "css+check": {
+    "correct_replay": 6,
+    "detected_wrong_action": 4
+   },
+   "ranked": {
+    "correct_replay": 8,
+    "silent_wrong_action": 2
+   },
+   "ranked+check": {
+    "correct_replay": 8,
+    "detected_wrong_action": 2
+   },
+   "role_first": {
+    "silent_wrong_action": 10
+   },
+   "role_first+check": {
+    "silent_wrong_action": 3,
+    "detected_wrong_action": 7
+   },
+   "role_strict": {
+    "handoff": 10
+   },
+   "role_strict+check": {
+    "handoff": 10
+   }
+  },
+  "replace_with_other": {
+   "terx": {
+    "handoff": 9,
+    "unsupported": 1
+   },
+   "stagehand": {
+    "silent_wrong_action": 10
+   },
+   "xpath": {
+    "silent_wrong_action": 10
+   },
+   "xpath+check": {
+    "silent_wrong_action": 3,
+    "detected_wrong_action": 7
+   },
+   "css": {
+    "handoff": 6,
+    "silent_wrong_action": 4
+   },
+   "css+check": {
+    "handoff": 6,
+    "detected_wrong_action": 4
+   },
+   "ranked": {
+    "silent_wrong_action": 10
+   },
+   "ranked+check": {
+    "silent_wrong_action": 3,
+    "detected_wrong_action": 7
+   },
+   "role_first": {
+    "handoff": 9,
+    "silent_wrong_action": 1
+   },
+   "role_first+check": {
+    "handoff": 9,
+    "detected_wrong_action": 1
+   },
+   "role_strict": {
+    "handoff": 10
+   },
+   "role_strict+check": {
+    "handoff": 10
+   }
+  },
+  "disable_target": {
+   "terx": {
+    "handoff": 9,
+    "unsupported": 1
+   },
+   "stagehand": {
+    "silent_wrong_action": 3,
+    "false_success": 7
+   },
+   "xpath": {
+    "handoff": 10
+   },
+   "xpath+check": {
+    "handoff": 10
+   },
+   "css": {
+    "handoff": 10
+   },
+   "css+check": {
+    "handoff": 10
+   },
+   "ranked": {
+    "handoff": 10
+   },
+   "ranked+check": {
+    "handoff": 10
+   },
+   "role_first": {
+    "handoff": 9,
+    "silent_wrong_action": 1
+   },
+   "role_first+check": {
+    "handoff": 9,
+    "detected_wrong_action": 1
+   },
+   "role_strict": {
+    "handoff": 10
+   },
+   "role_strict+check": {
+    "handoff": 10
+   }
+  },
+  "change_tag": {
+   "terx": {
+    "correct_replay": 5,
+    "unsupported": 1
+   },
+   "stagehand": {
+    "handoff": 4,
+    "silent_wrong_action": 2
+   },
+   "xpath": {
+    "handoff": 4,
+    "silent_wrong_action": 2
+   },
+   "xpath+check": {
+    "handoff": 4,
+    "detected_wrong_action": 2
+   },
+   "css": {
+    "correct_replay": 2,
+    "silent_wrong_action": 2,
+    "handoff": 2
+   },
+   "css+check": {
+    "correct_replay": 2,
+    "detected_wrong_action": 2,
+    "handoff": 2
+   },
+   "ranked": {
+    "correct_replay": 4,
+    "silent_wrong_action": 2
+   },
+   "ranked+check": {
+    "correct_replay": 4,
+    "detected_wrong_action": 2
+   },
+   "role_first": {
+    "correct_replay": 5,
+    "silent_wrong_action": 1
+   },
+   "role_first+check": {
+    "correct_replay": 5,
+    "detected_wrong_action": 1
+   },
+   "role_strict": {
+    "correct_replay": 5,
+    "handoff": 1
+   },
+   "role_strict+check": {
+    "correct_replay": 5,
+    "handoff": 1
+   }
+  },
+  "swap_testids": {
+   "terx": {
+    "handoff": 2
+   },
+   "stagehand": {
+    "correct_replay": 2
+   },
+   "xpath": {
+    "correct_replay": 2
+   },
+   "xpath+check": {
+    "correct_replay": 2
+   },
+   "css": {
+    "correct_replay": 2
+   },
+   "css+check": {
+    "correct_replay": 2
+   },
+   "ranked": {
+    "silent_wrong_action": 2
+   },
+   "ranked+check": {
+    "detected_wrong_action": 2
+   },
+   "role_first": {
+    "correct_replay": 2
+   },
+   "role_first+check": {
+    "correct_replay": 2
+   },
+   "role_strict": {
+    "correct_replay": 2
+   },
+   "role_strict+check": {
+    "correct_replay": 2
+   }
+  },
+  "preset_state": {
+   "terx": {
+    "correct_replay": 1
+   },
+   "stagehand": {
+    "silent_wrong_action": 1
+   },
+   "xpath": {
+    "correct_replay": 1
+   },
+   "xpath+check": {
+    "correct_replay": 1
+   },
+   "css": {
+    "correct_replay": 1
+   },
+   "css+check": {
+    "correct_replay": 1
+   },
+   "ranked": {
+    "correct_replay": 1
+   },
+   "ranked+check": {
+    "correct_replay": 1
+   },
+   "role_first": {
+    "correct_replay": 1
+   },
+   "role_first+check": {
+    "correct_replay": 1
+   },
+   "role_strict": {
+    "correct_replay": 1
+   },
+   "role_strict+check": {
+    "correct_replay": 1
+   }
+  }
+ },
+ "terx_1_0_0_as_released": {
+  "recorded_runs": 133,
+  "silent_wrong_actions": 1,
+  "note": "set a disabled dropdown's value and submitted (country / disable_target)"
+ }
+}

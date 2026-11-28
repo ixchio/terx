@@ -72,7 +72,9 @@ does not limit what a live agent can do with the browser on the cold path.
   report lists it in `locator_notes`. A missing target is waited for and then
   refused. The DOM mutation guard is checked after every step and stops the
   sequence. A postcondition must hold at the end, or the replay reports
-  `failed`. `terx eval-hard` checks five must-refuse pages in CI.
+  `failed`. Every action refuses a target that is disabled or marked
+  `aria-disabled`. `terx eval-hard` checks five must-refuse pages in CI, and
+  `terx eval-perturb` checks 147 page-change scenarios for wrong actions.
 - **Residual risk:** an element with the same role, name, and test id but a
   different meaning (for example a "Delete" button now attached to a different
   record) is indistinguishable. Each step's own side effects happen before the

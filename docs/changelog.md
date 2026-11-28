@@ -6,6 +6,24 @@ All notable changes to the TERX browser memory layer are documented in this file
 
 ## [Unreleased]
 
+### Added
+
+- `terx eval-perturb`, a page-change benchmark. It records eight workflows,
+  changes each page in up to 17 ways (147 scenarios), replays, and classifies
+  each run from the page's own effect log: correct replay, silent wrong
+  action, wrong then flagged, false success, or handoff. It runs TERX, five
+  locator strategies, and optionally the real Stagehand 3.7.4 local action
+  cache through `benchmarks/stagehand`. CI runs it for TERX with `--gate`.
+  Results and limits are in `docs/perturbation-benchmark.md`: TERX made 0
+  silent wrong actions in 133 runs, and Stagehand's cache made 56 in 147.
+- `docs/assets/render-demo-gif.sh` renders the README's demo GIF from a real
+  `terx demo` run.
+- `.github/workflows/publish.yml` publishes a GitHub Release to PyPI, or an
+  existing tag when run by hand. It refuses a tag that does not match the
+  package version, uploads the files attached to the release (so PyPI gets the
+  files whose checksums the release notes list), and authenticates with a
+  `PYPI_API_TOKEN` secret or, without one, PyPI trusted publishing.
+
 ### Changed
 
 - `terx demo` is now a self-contained walkthrough: it records a sign-in,
@@ -18,22 +36,16 @@ All notable changes to the TERX browser memory layer are documented in this file
 
 ### Fixed
 
+- Every action now refuses a target that is disabled or marked
+  `aria-disabled`. TERX 1.0.0 could set a disabled dropdown's value from
+  script and continue, which the new benchmark caught as a silent wrong
+  action. Clicks on disabled buttons now refuse immediately with a clear
+  reason instead of failing the postcondition after a wait.
 - `terx demo` used fixed ports (8897 and 9333) and a fixed 1.5-second wait for
   Chrome, so it failed when a port was busy or Chrome started slowly.
 - `terx demo`, `terx doctor`, and the eval suites now find Chrome, Chromium,
   or Edge on macOS and Windows install paths, not only on `PATH`. Set
   `TERX_CHROME` to choose a browser explicitly.
-
-### Added
-
-- `docs/assets/render-demo-gif.sh` renders the README's demo GIF from a real
-  `terx demo` run.
-
-- `.github/workflows/publish.yml` publishes a GitHub Release to PyPI, or an
-  existing tag when run by hand. It refuses a tag that does not match the
-  package version, uploads the files attached to the release (so PyPI gets the
-  files whose checksums the release notes list), and authenticates with a
-  `PYPI_API_TOKEN` secret or, without one, PyPI trusted publishing.
 
 ## [1.0.0] - 2026-11-14
 
